@@ -1,0 +1,452 @@
+{
+  "sha256": {
+    "train": "50f38ceed9b31521bf1581e126620532cc9b790712938159a2cdcf6906977a9b",
+    "valid": "6ab41ddc9d58a35086f05ebd2e209c74cb03d87d4f51d6abdfba674eafbefa74",
+    "test": "4e8016daa8e4e1b193f2a28a79d3a7804dd4e3f926a3ab7e8a64264f5f416a6f"
+  },
+  "pemeriksaan_data": {
+    "label_unik": [
+      "negative",
+      "neutral",
+      "positive"
+    ],
+    "label_kosong": 0,
+    "teks_kosong": 0,
+    "duplikat_train_teks": 58,
+    "duplikat_train_baris_ekstra": 67,
+    "duplikat_train_label_berbeda": 0,
+    "valid_sama_dengan_train": 14,
+    "valid_sama_dengan_train_setelah_lowercase": 14,
+    "test_sama_dengan_train": 0,
+    "baris_berhuruf_kapital": {
+      "test": 0,
+      "train": 18,
+      "valid": 1
+    },
+    "pendek_kurang_3_kata": {
+      "test": 0,
+      "train": 317,
+      "valid": 29
+    },
+    "non_ascii": 0,
+    "pendek_bentuk_tidak_kata": {
+      "train": 153,
+      "valid": 12
+    }
+  },
+  "ukuran": {
+    "train": {
+      "n": 11000,
+      "rata2_kata": 32.9,
+      "kelas": {
+        "positive": {
+          "n": 6416,
+          "pct": 58.3
+        },
+        "negative": {
+          "n": 3436,
+          "pct": 31.2
+        },
+        "neutral": {
+          "n": 1148,
+          "pct": 10.4
+        }
+      }
+    },
+    "valid": {
+      "n": 1260,
+      "rata2_kata": 32.5,
+      "kelas": {
+        "positive": {
+          "n": 735,
+          "pct": 58.3
+        },
+        "negative": {
+          "n": 394,
+          "pct": 31.3
+        },
+        "neutral": {
+          "n": 131,
+          "pct": 10.4
+        }
+      }
+    },
+    "test": {
+      "n": 500,
+      "rata2_kata": 24.9,
+      "kelas": {
+        "positive": {
+          "n": 208,
+          "pct": 41.6
+        },
+        "negative": {
+          "n": 204,
+          "pct": 40.8
+        },
+        "neutral": {
+          "n": 88,
+          "pct": 17.6
+        }
+      }
+    },
+    "valid_bersih": {
+      "n": 1246
+    },
+    "evaluasi_gabungan": {
+      "n": 1746,
+      "kelas": {
+        "positive": {
+          "n": 936,
+          "pct": 53.6
+        },
+        "negative": {
+          "n": 593,
+          "pct": 34.0
+        },
+        "neutral": {
+          "n": 217,
+          "pct": 12.4
+        }
+      }
+    }
+  },
+  "negasi_lengkap": {
+    "train": {
+      "n_total": 11000,
+      "bernegasi": 4211,
+      "pct": 38.3,
+      "per_label": {
+        "positive": 2275,
+        "negative": 1784,
+        "neutral": 152
+      }
+    },
+    "valid_bersih": {
+      "n_total": 1246,
+      "bernegasi": 478,
+      "pct": 38.4,
+      "per_label": {
+        "positive": 255,
+        "negative": 196,
+        "neutral": 27
+      }
+    },
+    "test": {
+      "n_total": 500,
+      "bernegasi": 228,
+      "pct": 45.6,
+      "per_label": {
+        "positive": 52,
+        "negative": 154,
+        "neutral": 22
+      }
+    },
+    "evaluasi_gabungan": {
+      "n_total": 1746,
+      "bernegasi": 706,
+      "pct": 40.4,
+      "per_label": {
+        "positive": 307,
+        "negative": 350,
+        "neutral": 49
+      }
+    }
+  },
+  "negasi_sastrawi": {
+    "train": {
+      "n_total": 11000,
+      "bernegasi": 3678,
+      "pct": 33.4,
+      "per_label": {
+        "positive": 2025,
+        "negative": 1544,
+        "neutral": 109
+      }
+    },
+    "valid_bersih": {
+      "n_total": 1246,
+      "bernegasi": 395,
+      "pct": 31.7,
+      "per_label": {
+        "positive": 215,
+        "negative": 162,
+        "neutral": 18
+      }
+    },
+    "test": {
+      "n_total": 500,
+      "bernegasi": 202,
+      "pct": 40.4,
+      "per_label": {
+        "positive": 45,
+        "negative": 139,
+        "neutral": 18
+      }
+    },
+    "evaluasi_gabungan": {
+      "n_total": 1746,
+      "bernegasi": 597,
+      "pct": 34.2,
+      "per_label": {
+        "positive": 260,
+        "negative": 301,
+        "neutral": 36
+      }
+    }
+  },
+  "negasi_hanya_di_luar_sastrawi_eval": 109,
+  "frekuensi_negasi_train": {
+    "belum": 230,
+    "bukan": 278,
+    "engga": 0,
+    "enggak": 74,
+    "ga": 1,
+    "gak": 0,
+    "gk": 0,
+    "jangan": 361,
+    "ngga": 0,
+    "nggak": 2,
+    "tak": 202,
+    "tanpa": 120,
+    "tdk": 0,
+    "tidak": 4399
+  },
+  "frekuensi_singkatan_train": {
+    "yg": 0,
+    "tdk": 0,
+    "dgn": 0,
+    "gk": 0,
+    "bgt": 0,
+    "krn": 0
+  },
+  "stopword": {
+    "jumlah_sastrawi_unik": 123,
+    "negasi_di_sastrawi": [
+      "belum",
+      "nggak",
+      "tanpa",
+      "tidak"
+    ],
+    "negasi_lengkap_tidak_di_sastrawi": [
+      "bukan",
+      "enggak",
+      "ga",
+      "gak",
+      "jangan",
+      "tak"
+    ],
+    "pct_token_train_dihapus_K1": 23.2,
+    "pct_token_train_dihapus_K2": 21.9
+  },
+  "stemming": {
+    "kata_unik_semua_split": 19625,
+    "kata_unik_train": 18090,
+    "kata_unik_train_sebelum_lowercase": 18091,
+    "kata_baru_di_stem_run_ini": 0,
+    "kata_unik_yang_berubah": 5754,
+    "contoh_penggabungan": {
+      "puas": [
+        "puas",
+        "sepuas",
+        "kepuasan",
+        "terpuaskan",
+        "puaskan",
+        "puaskanlah"
+      ],
+      "kecewa": [
+        "kecewa",
+        "mengecewakan",
+        "dikecewakan",
+        "kecewakan",
+        "kekecewaan",
+        "kecewalah",
+        "sekecewa",
+        "sekecewa-kecewa"
+      ],
+      "enak": [
+        "enak",
+        "enak-enak",
+        "terenak",
+        "seenak",
+        "enaklah",
+        "enakan",
+        "enak-enakan",
+        "enakkan"
+      ],
+      "bagus": [
+        "bagus",
+        "sebagus",
+        "baguslah",
+        "bagus-bagus",
+        "bagusan",
+        "terbagus"
+      ],
+      "jalan": [
+        "jalan",
+        "perjalanan",
+        "jalanan",
+        "jalan-jalan",
+        "berjalan",
+        "berjalan-jalan",
+        "menjalankan",
+        "sejalan"
+      ],
+      "layan": [
+        "pelayanan",
+        "pelayan",
+        "layanan",
+        "melayani",
+        "dilayani",
+        "pelayan-pelayan",
+        "terlayani",
+        "pelayanpun"
+      ]
+    }
+  },
+  "rata2_token_train": {
+    "K0": 32.9,
+    "K1": 25.3,
+    "K2": 25.7,
+    "K3": 32.9
+  },
+  "konflik_label_train": {
+    "K0": {
+      "teks": 0,
+      "baris": 0
+    },
+    "K1": {
+      "teks": 119,
+      "baris": 267
+    },
+    "K2": {
+      "teks": 0,
+      "baris": 0
+    },
+    "K3": {
+      "teks": 1,
+      "baris": 2
+    }
+  },
+  "contoh_konflik_K1": [
+    {
+      "K1": "bagus",
+      "asal": [
+        [
+          "bagus",
+          "positive"
+        ],
+        [
+          "tidak bagus",
+          "negative"
+        ]
+      ]
+    },
+    {
+      "K1": "bahaya",
+      "asal": [
+        [
+          "tidak bahaya",
+          "positive"
+        ],
+        [
+          "bahaya",
+          "negative"
+        ]
+      ]
+    },
+    {
+      "K1": "baik",
+      "asal": [
+        [
+          "tidak baik",
+          "negative"
+        ],
+        [
+          "baik",
+          "positive"
+        ]
+      ]
+    },
+    {
+      "K1": "bangga",
+      "asal": [
+        [
+          "tidak bangga",
+          "negative"
+        ],
+        [
+          "bangga",
+          "positive"
+        ]
+      ]
+    },
+    {
+      "K1": "kecewa",
+      "asal": [
+        [
+          "tidak kecewa",
+          "positive"
+        ],
+        [
+          "kecewa",
+          "negative"
+        ]
+      ]
+    },
+    {
+      "K1": "puas",
+      "asal": [
+        [
+          "tidak puas",
+          "negative"
+        ],
+        [
+          "puas",
+          "positive"
+        ]
+      ]
+    }
+  ],
+  "teks_kosong_setelah": {
+    "K0": 0,
+    "K1": 0,
+    "K2": 0,
+    "K3": 0
+  },
+  "jumlah_fitur_tfidf": {
+    "K0": 41957,
+    "K1": 34045,
+    "K2": 34472,
+    "K3": 39836
+  },
+  "B0_evaluasi": {
+    "accuracy": 53.6,
+    "macro_f1": 23.3
+  },
+  "contoh": [
+    {
+      "id": 11001,
+      "label": "negative",
+      "text_K0": "tidak enak",
+      "text_K1": "enak",
+      "text_K2": "tidak enak",
+      "text_K3": "tidak enak"
+    },
+    {
+      "id": 11045,
+      "label": "positive",
+      "text_K0": "tidak pernah kapok dan terus berlangganan sama pengiriman jne soal nya cepat sampai nya",
+      "text_K1": "pernah kapok terus berlangganan sama pengiriman jne soal nya cepat nya",
+      "text_K2": "tidak pernah kapok terus berlangganan sama pengiriman jne soal nya cepat nya",
+      "text_K3": "tidak pernah kapok dan terus langgan sama kirim jne soal nya cepat sampai nya"
+    },
+    {
+      "id": 11048,
+      "label": "negative",
+      "text_K0": "saya tidak suka ayam . saya lindas ayam itu",
+      "text_K1": "suka ayam . lindas ayam",
+      "text_K2": "tidak suka ayam . lindas ayam",
+      "text_K3": "saya tidak suka ayam . saya lindas ayam itu"
+    }
+  ]
+}

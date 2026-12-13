@@ -1,0 +1,9 @@
+* text=auto
+*.py text eol=lf
+*.md text eol=lf
+*.tsv -text
+*.csv -text
+*.json -text
+*.docx binary
+*.pdf binary
+*.png binary
