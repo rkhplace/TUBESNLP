@@ -159,7 +159,7 @@ doc.add_heading("1. Ringkasan", level=1)
 para(
     "Bagian ini menyiapkan data untuk empat kondisi eksperimen (K0–K3), membuat kamus stemming Sastrawi, "
     "dan menandai kalimat bernegasi, sesuai pembagian kerja di proposal (Tabel 12, minggu ke-2). "
-    "Semua keluaran dihasilkan oleh satu skrip, src/prepare_data.py, sehingga anggota lain bisa "
+    "Semua keluaran dihasilkan oleh satu notebook, notebooks/01_data_preprocessing.ipynb, sehingga anggota lain bisa "
     "mengulangnya dan mendapatkan berkas yang sama."
 )
 bullet(f"data/processed/smsa_k0_k3.csv: {ribu(12760)} kalimat dengan kolom teks K0–K3, label, split, "
@@ -174,8 +174,8 @@ bullet("Semua angka data di proposal cocok dengan hasil hitung ulang. Ada dua ka
 doc.add_heading("2. Sumber Data dan Lingkungan", level=1)
 para("Dataset SmSA diunduh dari repositori resmi IndoNLU pada 13 Desember 2026:")
 para("https://github.com/IndoNLP/indonlu/tree/master/dataset/smsa_doc-sentiment-prosa", align=WD_ALIGN_PARAGRAPH.LEFT)
-para("Checksum SHA-256 ketiga berkas dicatat di bawah ini dan dicek otomatis setiap kali skrip dijalankan. "
-     "Jika ada anggota yang memakai berkas berbeda, skrip akan memberi peringatan.")
+para("Checksum SHA-256 ketiga berkas dicatat di bawah ini dan dicek otomatis setiap kali notebook dijalankan. "
+     "Jika ada anggota yang memakai berkas berbeda, notebook akan memberi peringatan.")
 table("Checksum SHA-256 berkas data",
       ["Berkas", "SHA-256"],
       [[f"{s}_preprocess.tsv", h] for s, h in S["sha256"].items()],
@@ -288,7 +288,7 @@ stm = S["stemming"]
 para(f"Stemmer Sastrawi dijalankan sekali untuk {ribu(stm['kata_unik_semua_split'])} kata unik dari ketiga split "
      f"(data latih saja: {ribu(stm['kata_unik_train'])} kata setelah huruf kecil, {ribu(stm['kata_unik_train_sebelum_lowercase'])} "
      f"sebelum huruf kecil). Prosesnya memakan sekitar 22 menit di laptop. Hasilnya disimpan sebagai kamus, sehingga "
-     f"menjalankan ulang skrip hanya butuh sekitar 6 detik. Sebanyak {ribu(stm['kata_unik_yang_berubah'])} kata unik "
+     f"menjalankan ulang notebook hanya butuh kurang dari 1 menit. Sebanyak {ribu(stm['kata_unik_yang_berubah'])} kata unik "
      "berubah bentuk.")
 table("Contoh kata yang digabung stemmer",
       ["Bentuk dasar", "Kata asal (urut dari yang paling sering di data latih)"],
@@ -347,7 +347,7 @@ para(f"PDF CAK4NBB3 menyebut bentuk \"gak\", \"ga\", \"tdk\", dan \"enggak\" mun
 para(f"Kalimat \"67 teks muncul lebih dari sekali\" sebaiknya diubah menjadi \"{cek['duplikat_train_teks']} teks muncul lebih dari "
      f"sekali ({cek['duplikat_train_baris_ekstra']} baris duplikat)\". Angka 18.091 kata unik adalah hitungan sebelum huruf kecil; "
      "setelah huruf kecil menjadi 18.090.", "3. Redaksi angka. ")
-para("Stemming tidak perlu dijalankan ulang. Kamus sudah tersimpan dan skrip memakainya otomatis.", "4. Stemming. ")
+para("Stemming tidak perlu dijalankan ulang. Kamus sudah tersimpan dan notebook memakainya otomatis.", "4. Stemming. ")
 
 # ---------------------------------------------------------------- 11
 doc.add_heading("11. Serah Terima ke Pemodelan dan Evaluasi", level=1)
@@ -376,7 +376,7 @@ para("Untuk Fakhrizqi Azka Pratama (evaluasi), kolom split dipakai untuk melapor
      "terpisah, sedangkan neg_lengkap dan neg_sastrawi dipakai untuk membagi kalimat pada uji H3.",
      align=WD_ALIGN_PARAGRAPH.LEFT)
 para("Cara menjalankan ulang dari awal:", align=WD_ALIGN_PARAGRAPH.LEFT)
-code("python -m venv .venv\n.venv\\Scripts\\python -m pip install -r requirements.txt\n.venv\\Scripts\\python src\\prepare_data.py")
+code("python -m venv .venv\n.venv\\Scripts\\python -m pip install -r requirements.txt\n.venv\\Scripts\\python -m nbconvert --execute --to notebook --inplace notebooks\\01_data_preprocessing.ipynb")
 
 doc.save(OUT)
 print(f"Tersimpan: {OUT}")

@@ -402,7 +402,7 @@ tabel("Tahapan penelitian",
 
 sub("3.2 Dataset")
 para("Dataset SmSA diunduh dari repositori resmi IndoNLU (berkas train_preprocess.tsv, valid_preprocess.tsv, dan "
-     "test_preprocess.tsv). Checksum SHA-256 ketiga berkas dicatat (Lampiran B) dan dicek setiap kali skrip "
+     "test_preprocess.tsv). Checksum SHA-256 ketiga berkas dicatat (Lampiran B) dan dicek setiap kali notebook "
      "dijalankan. Data latih memakai split latih resmi. Data evaluasi adalah gabungan data validasi, tanpa "
      f"{cek['valid_sama_dengan_train']} teks yang juga ada di data latih, dan data uji, sehingga totalnya "
      f"{ribu(ev['n'])} kalimat. Penggabungan ini dipilih karena dengan 500 kalimat data uji saja, setengah lebar "
@@ -658,8 +658,7 @@ sub("Lampiran A. Struktur Berkas dan Cara Menjalankan")
 tabel("Berkas proyek",
       ["Berkas", "Isi"],
       [
-          ["src/preprocessing.py", "Aturan K0–K3, daftar stopword dan negasi, kamus stemming"],
-          ["src/prepare_data.py", "Cek checksum, pemeriksaan data, membangun K0–K3, statistik"],
+          ["notebooks/01_data_preprocessing.ipynb", "Seluruh tahap data: cek checksum, pemeriksaan data, aturan K0–K3, stemming, penanda negasi, statistik"],
           ["src/make_final_report.py", "Membuat laporan ini dari statistik"],
           ["data/raw/", "Berkas SmSA asli dari IndoNLU"],
           ["data/processed/smsa_k0_k3.csv", f"{ribu(12760)} kalimat dengan teks K0–K3, label, split, penanda evaluasi dan negasi"],
@@ -672,7 +671,7 @@ tabel("Berkas proyek",
       ], widths=[5.5, 10])
 para("Cara menjalankan ulang dari awal:", indent=False)
 kode("python -m venv .venv\n.venv\\Scripts\\python -m pip install -r requirements.txt\n"
-     ".venv\\Scripts\\python src\\prepare_data.py\n.venv\\Scripts\\python src\\make_final_report.py")
+     ".venv\\Scripts\\python -m nbconvert --execute --to notebook --inplace notebooks\\01_data_preprocessing.ipynb\n.venv\\Scripts\\python src\\make_final_report.py")
 para("Run pertama menjalankan stemmer untuk semua kata unik (sekitar 22 menit). Run berikutnya memakai kamus yang "
      "sudah tersimpan dan selesai dalam beberapa detik.", indent=False)
 sub("Lampiran B. Checksum Data")

@@ -10,6 +10,8 @@ Tugas Besar Natural Language Processing (CAK4NBB3), tema B1, Kelompok 12, Univer
 | Muhammad Abdillah Hafizh | 103012300369 | Pemodelan |
 | Fakhrizqi Azka Pratama | 103012400265 | Evaluasi dan analisis |
 
+> **Mulai dari sini:** buka [`notebooks/01_data_preprocessing.ipynb`](notebooks/01_data_preprocessing.ipynb) untuk melihat seluruh tahap data dan preprocessing langkah demi langkah, lengkap dengan tabel dan grafik. Data siap pakai ada di [`data/processed/smsa_k0_k3.csv`](data/processed/smsa_k0_k3.csv) (penjelasan kolom di [bagian 5](#5-data-siap-pakai-smsa_k0_k3csv)).
+
 ---
 
 ## Daftar isi
@@ -78,10 +80,10 @@ Detail lengkap ada di proposal (`docs/proposal/`) dan draf laporan (`docs/lapora
 TUBESNLP/
 ├── README.md                     ← file ini
 ├── requirements.txt              ← versi pustaka (wajib dipakai semua anggota)
+├── notebooks/
+│   └── 01_data_preprocessing.ipynb   ← ⭐ SELURUH tahap data & preprocessing (dengan output)
 ├── src/
-│   ├── preprocessing.py          ← aturan K0–K3, daftar stopword & negasi, kamus stemming
-│   ├── prepare_data.py           ← membuat data/processed/* dan reports/data_stats.json
-│   ├── make_final_report.py      ← membuat docs/laporan/Laporan_Akhir_*.docx
+│   ├── make_final_report.py      ← membuat docs/laporan/Laporan_Akhir_*.docx dari data_stats.json
 │   └── make_report.py            ← membuat docs/laporan/Laporan_DataPreprocessing_*.docx
 ├── data/
 │   ├── raw/                      ← SmSA asli dari IndoNLU (train/valid/test_preprocess.tsv)
@@ -113,15 +115,23 @@ python -m venv .venv
 
 Di macOS atau Linux, ganti `.venv\Scripts\python` dengan `.venv/bin/python`.
 
-**Data sudah tersedia di repo, jadi langkah ini tidak wajib.** Menjalankannya hanya berguna untuk memastikan hasilnya sama:
+### Tahap data & preprocessing: `notebooks/01_data_preprocessing.ipynb`
 
-```powershell
-.venv\Scripts\python src\prepare_data.py
-```
+**Cukup dibaca:** notebook sudah berisi semua output (tabel, grafik, contoh), jadi bisa langsung dibuka di GitHub tanpa menjalankan apa pun.
 
-- Kamus stemming sudah ada, jadi skrip ini hanya butuh sekitar 6 detik. Tanpa `stem_dict.json`, stemming ulang butuh sekitar 22 menit.
-- Skrip mengecek checksum SHA-256 data mentah dan memberi peringatan kalau berkasnya berbeda.
-- Hasilnya deterministik: menjalankan ulang menghasilkan berkas yang identik.
+**Data hasilnya juga sudah ada di repo**, jadi notebook tidak wajib dijalankan. Kalau ingin menjalankan ulang, pilih salah satu cara:
+
+- **Google Colab** (tanpa install apa pun): [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/rkhplace/TUBESNLP/blob/main/notebooks/01_data_preprocessing.ipynb). Klik **Runtime → Run all**. Sel pertama otomatis meng-clone repo dan meng-install Sastrawi.
+- **VS Code / Jupyter lokal:** buka notebook, pilih kernel `.venv`, lalu **Run All**.
+- **Terminal:**
+  ```powershell
+  .venv\Scripts\python -m nbconvert --execute --to notebook --inplace notebooks\01_data_preprocessing.ipynb
+  ```
+
+Catatan:
+- Kamus stemming sudah ada, jadi seluruh notebook selesai dalam kurang dari 1 menit. Tanpa `stem_dict.json`, stemming ulang butuh sekitar 22 menit.
+- Notebook mengecek checksum SHA-256 data mentah dan memberi peringatan kalau berkasnya berbeda.
+- Hasilnya deterministik: menjalankan ulang menghasilkan `smsa_k0_k3.csv` dan `data_stats.json` yang identik byte per byte.
 
 Membuat ulang laporan dari statistik terbaru:
 
@@ -220,7 +230,7 @@ Penjelasan lengkap ada di BAB IV draf laporan akhir.
 
 ### Abdillah (pemodelan)
 
-1. Buat `src/train.py`. Untuk setiap kondisi K0–K3:
+1. Buat notebook `notebooks/02_pemodelan.ipynb` (ikuti gaya notebook 01: penjelasan per langkah, tabel, dan grafik). Untuk setiap kondisi K0–K3:
    - TF-IDF sesuai bagian 5;
    - `LogisticRegression(solver="lbfgs", max_iter=1000, random_state=42)` (multinomial, tanpa `class_weight`);
    - pilih `C ∈ {0.01, 0.1, 1, 10, 100, 1000, 10000}` dengan `StratifiedKFold(n_splits=5, shuffle=True, random_state=42)` **pada data latih saja**, skor `f1_macro`;
@@ -232,7 +242,7 @@ Penjelasan lengkap ada di BAB IV draf laporan akhir.
 
 ### Fakhrizqi (evaluasi)
 
-1. Buat `src/evaluate.py` yang membaca `results/predictions.csv` dan `data/processed/smsa_k0_k3.csv` (gabungkan lewat `id`).
+1. Buat notebook `notebooks/03_evaluasi.ipynb` yang membaca `results/predictions.csv` dan `data/processed/smsa_k0_k3.csv` (gabungkan lewat `id`).
 2. Hitung macro-F1, accuracy, dan F1 per kelas untuk B0 dan K0–K3. Hitung juga terpisah untuk `split == "valid"` dan `split == "test"`.
 3. Paired bootstrap 1.000×, seed 42, untuk selisih K1−K0, K2−K0, K2−K1, dan K3−K0, ditambah uji McNemar.
 4. H3: selisih (K1−K0) pada kalimat `neg_sastrawi == True` dikurangi selisih (K1−K0) pada kalimat `neg_sastrawi == False`, diuji dengan bootstrap. Ulangi dengan `neg_lengkap` sebagai pembanding.
@@ -277,8 +287,14 @@ Tidak. C dipilih hanya dengan 5-fold CV di data latih, sesuai proposal.
 **Kenapa ada 14 teks validasi yang dibuang?**
 Teks itu persis sama dengan teks di data latih (kebocoran). Kolom `eval` sudah mengecualikannya.
 
-**Saya mengubah `preprocessing.py`. Apa yang harus dilakukan?**
-Jalankan `src/prepare_data.py` dan `src/make_final_report.py`, lalu commit CSV, `data_stats.json`, dan laporan yang berubah. Kabari kelompok, karena hasil pemodelan harus diulang.
+**Saya mengubah aturan preprocessing di notebook 01. Apa yang harus dilakukan?**
+Jalankan ulang notebook 01 (Run All) dan `src/make_final_report.py`, lalu commit notebook, CSV, `data_stats.json`, dan laporan yang berubah. Kabari kelompok, karena hasil pemodelan harus diulang.
+
+**Notebook di GitHub tidak tampil atau terpotong.**
+GitHub kadang gagal merender notebook besar. Buka lewat tombol "Open in Colab" di bagian 4, atau lewat [nbviewer](https://nbviewer.org/github/rkhplace/TUBESNLP/blob/main/notebooks/01_data_preprocessing.ipynb).
+
+**Sebelum commit notebook, apa yang perlu diperhatikan?**
+Jalankan **Run All** dari awal supaya urutan output rapi. Jangan commit notebook yang setengah jalan atau berisi error.
 
 **Muncul `PERINGATAN: checksum ... berbeda`.**
 Berkas di `data/raw/` bukan versi yang dipakai kelompok. Ambil ulang dari repo ini (`git checkout -- data/raw`).

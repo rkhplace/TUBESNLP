@@ -9,3 +9,6 @@ __pycache__/
 # Salinan lama di folder utama (versi resmi ada di docs/proposal/)
 /Proposal_NLP_Kelompok12.pdf
 /Proposal_TubesNLP_B1_Kelompok12.docx
+
+# Checkpoint Jupyter
+.ipynb_checkpoints/

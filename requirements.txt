@@ -2,4 +2,7 @@ Sastrawi==1.0.1
 pandas==3.1.2
 numpy==2.5.5
 scikit-learn==1.10.0
+matplotlib==3.11.2
+Jinja2==3.1.6
+jupyter==1.1.1
 python-docx==1.2.0
