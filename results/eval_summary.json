@@ -1,0 +1,710 @@
+{
+  "setting": {
+    "n_bootstrap": 1000,
+    "seed": 42,
+    "interval": "persentil 95%",
+    "batas_setara_poin": 2.0,
+    "mcnemar": "chi2 dengan koreksi kontinuitas + binomial eksak",
+    "scikit_learn": "1.10.0"
+  },
+  "metrik": [
+    {
+      "data": "semua",
+      "n": 1746,
+      "model": "B0",
+      "accuracy": 53.61,
+      "macro_f1": 23.27,
+      "f1_positive": 69.8,
+      "f1_negative": 0.0,
+      "f1_neutral": 0.0
+    },
+    {
+      "data": "semua",
+      "n": 1746,
+      "model": "K0",
+      "accuracy": 86.03,
+      "macro_f1": 81.37,
+      "f1_positive": 90.42,
+      "f1_negative": 84.54,
+      "f1_neutral": 69.17
+    },
+    {
+      "data": "semua",
+      "n": 1746,
+      "model": "K1",
+      "accuracy": 82.99,
+      "macro_f1": 77.68,
+      "f1_positive": 88.33,
+      "f1_negative": 80.44,
+      "f1_neutral": 64.27
+    },
+    {
+      "data": "semua",
+      "n": 1746,
+      "model": "K2",
+      "accuracy": 86.2,
+      "macro_f1": 81.35,
+      "f1_positive": 90.59,
+      "f1_negative": 84.82,
+      "f1_neutral": 68.65
+    },
+    {
+      "data": "semua",
+      "n": 1746,
+      "model": "K3",
+      "accuracy": 86.48,
+      "macro_f1": 82.18,
+      "f1_positive": 90.55,
+      "f1_negative": 85.31,
+      "f1_neutral": 70.68
+    },
+    {
+      "data": "valid",
+      "n": 1246,
+      "model": "B0",
+      "accuracy": 58.43,
+      "macro_f1": 24.59,
+      "f1_positive": 73.76,
+      "f1_negative": 0.0,
+      "f1_neutral": 0.0
+    },
+    {
+      "data": "valid",
+      "n": 1246,
+      "model": "K0",
+      "accuracy": 88.84,
+      "macro_f1": 85.0,
+      "f1_positive": 92.53,
+      "f1_negative": 85.68,
+      "f1_neutral": 76.79
+    },
+    {
+      "data": "valid",
+      "n": 1246,
+      "model": "K1",
+      "accuracy": 86.44,
+      "macro_f1": 81.76,
+      "f1_positive": 91.13,
+      "f1_negative": 81.74,
+      "f1_neutral": 72.41
+    },
+    {
+      "data": "valid",
+      "n": 1246,
+      "model": "K2",
+      "accuracy": 88.52,
+      "macro_f1": 84.51,
+      "f1_positive": 92.4,
+      "f1_negative": 85.07,
+      "f1_neutral": 76.07
+    },
+    {
+      "data": "valid",
+      "n": 1246,
+      "model": "K3",
+      "accuracy": 88.52,
+      "macro_f1": 84.69,
+      "f1_positive": 92.07,
+      "f1_negative": 85.71,
+      "f1_neutral": 76.27
+    },
+    {
+      "data": "test",
+      "n": 500,
+      "model": "B0",
+      "accuracy": 41.6,
+      "macro_f1": 19.59,
+      "f1_positive": 58.76,
+      "f1_negative": 0.0,
+      "f1_neutral": 0.0
+    },
+    {
+      "data": "test",
+      "n": 500,
+      "model": "K0",
+      "accuracy": 79.0,
+      "macro_f1": 73.72,
+      "f1_positive": 82.71,
+      "f1_negative": 82.58,
+      "f1_neutral": 55.88
+    },
+    {
+      "data": "test",
+      "n": 500,
+      "model": "K1",
+      "accuracy": 74.4,
+      "macro_f1": 68.57,
+      "f1_positive": 77.75,
+      "f1_negative": 78.33,
+      "f1_neutral": 49.61
+    },
+    {
+      "data": "test",
+      "n": 500,
+      "model": "K2",
+      "accuracy": 80.4,
+      "macro_f1": 74.8,
+      "f1_positive": 84.11,
+      "f1_negative": 84.4,
+      "f1_neutral": 55.88
+    },
+    {
+      "data": "test",
+      "n": 500,
+      "model": "K3",
+      "accuracy": 81.4,
+      "macro_f1": 77.08,
+      "f1_positive": 85.0,
+      "f1_negative": 84.58,
+      "f1_neutral": 61.64
+    }
+  ],
+  "bootstrap_bigram": [
+    {
+      "data": "semua",
+      "perbandingan": "K1 − K0",
+      "hipotesis": "H1",
+      "macro-F1 A": 77.68,
+      "macro-F1 B": 81.37,
+      "selisih": -3.7,
+      "CI 2,5%": -5.32,
+      "CI 97,5%": -2.14,
+      "setengah lebar CI": 1.59,
+      "di dalam ±2": false,
+      "keputusan": "berbeda",
+      "b (A benar, B salah)": 40,
+      "c (A salah, B benar)": 93,
+      "chi2": 20.33,
+      "p_chi2": 0.0,
+      "p_eksak": 0.0
+    },
+    {
+      "data": "semua",
+      "perbandingan": "K2 − K0",
+      "hipotesis": "H2",
+      "macro-F1 A": 81.35,
+      "macro-F1 B": 81.37,
+      "selisih": -0.02,
+      "CI 2,5%": -1.35,
+      "CI 97,5%": 1.24,
+      "setengah lebar CI": 1.29,
+      "di dalam ±2": true,
+      "keputusan": "setara",
+      "b (A benar, B salah)": 41,
+      "c (A salah, B benar)": 38,
+      "chi2": 0.05,
+      "p_chi2": 0.82,
+      "p_eksak": 0.82
+    },
+    {
+      "data": "semua",
+      "perbandingan": "K2 − K1",
+      "hipotesis": "H2",
+      "macro-F1 A": 81.35,
+      "macro-F1 B": 77.68,
+      "selisih": 3.67,
+      "CI 2,5%": 2.29,
+      "CI 97,5%": 5.14,
+      "setengah lebar CI": 1.42,
+      "di dalam ±2": false,
+      "keputusan": "berbeda",
+      "b (A benar, B salah)": 83,
+      "c (A salah, B benar)": 27,
+      "chi2": 27.5,
+      "p_chi2": 0.0,
+      "p_eksak": 0.0
+    },
+    {
+      "data": "semua",
+      "perbandingan": "K3 − K0",
+      "hipotesis": "H4",
+      "macro-F1 A": 82.18,
+      "macro-F1 B": 81.37,
+      "selisih": 0.8,
+      "CI 2,5%": -0.76,
+      "CI 97,5%": 2.38,
+      "setengah lebar CI": 1.57,
+      "di dalam ±2": false,
+      "keputusan": "tidak dapat disimpulkan",
+      "b (A benar, B salah)": 47,
+      "c (A salah, B benar)": 39,
+      "chi2": 0.57,
+      "p_chi2": 0.45,
+      "p_eksak": 0.45
+    }
+  ],
+  "bootstrap_per_split": [
+    {
+      "data": "valid",
+      "perbandingan": "K1 − K0",
+      "hipotesis": "H1",
+      "macro-F1 A": 81.76,
+      "macro-F1 B": 85.0,
+      "selisih": -3.24,
+      "CI 2,5%": -5.14,
+      "CI 97,5%": -1.47,
+      "setengah lebar CI": 1.83,
+      "di dalam ±2": false,
+      "keputusan": "berbeda",
+      "b (A benar, B salah)": 25,
+      "c (A salah, B benar)": 55,
+      "chi2": 10.51,
+      "p_chi2": 0.0,
+      "p_eksak": 0.0
+    },
+    {
+      "data": "valid",
+      "perbandingan": "K2 − K0",
+      "hipotesis": "H2",
+      "macro-F1 A": 84.51,
+      "macro-F1 B": 85.0,
+      "selisih": -0.49,
+      "CI 2,5%": -1.82,
+      "CI 97,5%": 0.93,
+      "setengah lebar CI": 1.37,
+      "di dalam ±2": true,
+      "keputusan": "setara",
+      "b (A benar, B salah)": 20,
+      "c (A salah, B benar)": 24,
+      "chi2": 0.2,
+      "p_chi2": 0.65,
+      "p_eksak": 0.65
+    },
+    {
+      "data": "valid",
+      "perbandingan": "K2 − K1",
+      "hipotesis": "H2",
+      "macro-F1 A": 84.51,
+      "macro-F1 B": 81.76,
+      "selisih": 2.75,
+      "CI 2,5%": 1.29,
+      "CI 97,5%": 4.39,
+      "setengah lebar CI": 1.55,
+      "di dalam ±2": false,
+      "keputusan": "berbeda",
+      "b (A benar, B salah)": 47,
+      "c (A salah, B benar)": 21,
+      "chi2": 9.19,
+      "p_chi2": 0.0,
+      "p_eksak": 0.0
+    },
+    {
+      "data": "valid",
+      "perbandingan": "K3 − K0",
+      "hipotesis": "H4",
+      "macro-F1 A": 84.69,
+      "macro-F1 B": 85.0,
+      "selisih": -0.31,
+      "CI 2,5%": -2.15,
+      "CI 97,5%": 1.34,
+      "setengah lebar CI": 1.75,
+      "di dalam ±2": false,
+      "keputusan": "tidak dapat disimpulkan",
+      "b (A benar, B salah)": 24,
+      "c (A salah, B benar)": 28,
+      "chi2": 0.17,
+      "p_chi2": 0.68,
+      "p_eksak": 0.68
+    },
+    {
+      "data": "test",
+      "perbandingan": "K1 − K0",
+      "hipotesis": "H1",
+      "macro-F1 A": 68.57,
+      "macro-F1 B": 73.72,
+      "selisih": -5.16,
+      "CI 2,5%": -8.43,
+      "CI 97,5%": -1.88,
+      "setengah lebar CI": 3.27,
+      "di dalam ±2": false,
+      "keputusan": "berbeda",
+      "b (A benar, B salah)": 15,
+      "c (A salah, B benar)": 38,
+      "chi2": 9.13,
+      "p_chi2": 0.0,
+      "p_eksak": 0.0
+    },
+    {
+      "data": "test",
+      "perbandingan": "K2 − K0",
+      "hipotesis": "H2",
+      "macro-F1 A": 74.8,
+      "macro-F1 B": 73.72,
+      "selisih": 1.07,
+      "CI 2,5%": -1.78,
+      "CI 97,5%": 4.1,
+      "setengah lebar CI": 2.94,
+      "di dalam ±2": false,
+      "keputusan": "tidak dapat disimpulkan",
+      "b (A benar, B salah)": 21,
+      "c (A salah, B benar)": 14,
+      "chi2": 1.03,
+      "p_chi2": 0.31,
+      "p_eksak": 0.31
+    },
+    {
+      "data": "test",
+      "perbandingan": "K2 − K1",
+      "hipotesis": "H2",
+      "macro-F1 A": 74.8,
+      "macro-F1 B": 68.57,
+      "selisih": 6.23,
+      "CI 2,5%": 3.71,
+      "CI 97,5%": 9.0,
+      "setengah lebar CI": 2.65,
+      "di dalam ±2": false,
+      "keputusan": "berbeda",
+      "b (A benar, B salah)": 36,
+      "c (A salah, B benar)": 6,
+      "chi2": 20.02,
+      "p_chi2": 0.0,
+      "p_eksak": 0.0
+    },
+    {
+      "data": "test",
+      "perbandingan": "K3 − K0",
+      "hipotesis": "H4",
+      "macro-F1 A": 77.08,
+      "macro-F1 B": 73.72,
+      "selisih": 3.35,
+      "CI 2,5%": 0.04,
+      "CI 97,5%": 6.69,
+      "setengah lebar CI": 3.32,
+      "di dalam ±2": false,
+      "keputusan": "berbeda",
+      "b (A benar, B salah)": 23,
+      "c (A salah, B benar)": 11,
+      "chi2": 3.56,
+      "p_chi2": 0.06,
+      "p_eksak": 0.06
+    }
+  ],
+  "h3": [
+    {
+      "penanda": "neg_sastrawi",
+      "perbandingan": "K1 − K0",
+      "n bernegasi": 597,
+      "n tanpa negasi": 1149,
+      "selisih bernegasi": -3.35,
+      "CI bernegasi": [
+        -6.81,
+        0.37
+      ],
+      "selisih tanpa negasi": -3.54,
+      "CI tanpa negasi": [
+        -5.3,
+        -1.83
+      ],
+      "Δ (DiD)": 0.19,
+      "CI 2,5%": -3.72,
+      "CI 97,5%": 4.46,
+      "keputusan": "tidak dapat disimpulkan",
+      "ngram": "(1,2)"
+    },
+    {
+      "penanda": "neg_sastrawi",
+      "perbandingan": "K2 − K0",
+      "n bernegasi": 597,
+      "n tanpa negasi": 1149,
+      "selisih bernegasi": -1.11,
+      "CI bernegasi": [
+        -3.56,
+        1.32
+      ],
+      "selisih tanpa negasi": 0.41,
+      "CI tanpa negasi": [
+        -1.22,
+        1.98
+      ],
+      "Δ (DiD)": -1.51,
+      "CI 2,5%": -4.68,
+      "CI 97,5%": 1.37,
+      "keputusan": "tidak dapat disimpulkan",
+      "ngram": "(1,2)"
+    },
+    {
+      "penanda": "neg_lengkap",
+      "perbandingan": "K1 − K0",
+      "n bernegasi": 706,
+      "n tanpa negasi": 1040,
+      "selisih bernegasi": -2.97,
+      "CI bernegasi": [
+        -5.67,
+        -0.38
+      ],
+      "selisih tanpa negasi": -3.75,
+      "CI tanpa negasi": [
+        -5.91,
+        -1.77
+      ],
+      "Δ (DiD)": 0.77,
+      "CI 2,5%": -2.41,
+      "CI 97,5%": 4.13,
+      "keputusan": "tidak dapat disimpulkan",
+      "ngram": "(1,2)"
+    },
+    {
+      "penanda": "neg_lengkap",
+      "perbandingan": "K2 − K0",
+      "n bernegasi": 706,
+      "n tanpa negasi": 1040,
+      "selisih bernegasi": -1.24,
+      "CI bernegasi": [
+        -3.28,
+        0.81
+      ],
+      "selisih tanpa negasi": 0.8,
+      "CI tanpa negasi": [
+        -0.95,
+        2.5
+      ],
+      "Δ (DiD)": -2.04,
+      "CI 2,5%": -4.51,
+      "CI 97,5%": 0.63,
+      "keputusan": "tidak dapat disimpulkan",
+      "ngram": "(1,2)"
+    },
+    {
+      "penanda": "neg_sastrawi",
+      "perbandingan": "K1 − K0",
+      "n bernegasi": 597,
+      "n tanpa negasi": 1149,
+      "selisih bernegasi": 1.47,
+      "CI bernegasi": [
+        -2.54,
+        5.72
+      ],
+      "selisih tanpa negasi": 0.29,
+      "CI tanpa negasi": [
+        -1.69,
+        2.33
+      ],
+      "Δ (DiD)": 1.18,
+      "CI 2,5%": -3.34,
+      "CI 97,5%": 5.74,
+      "keputusan": "tidak dapat disimpulkan",
+      "ngram": "(1,1)"
+    },
+    {
+      "penanda": "neg_lengkap",
+      "perbandingan": "K1 − K0",
+      "n bernegasi": 706,
+      "n tanpa negasi": 1040,
+      "selisih bernegasi": 0.77,
+      "CI bernegasi": [
+        -2.49,
+        4.18
+      ],
+      "selisih tanpa negasi": 0.35,
+      "CI tanpa negasi": [
+        -1.8,
+        2.88
+      ],
+      "Δ (DiD)": 0.42,
+      "CI 2,5%": -3.71,
+      "CI 97,5%": 4.45,
+      "keputusan": "tidak dapat disimpulkan",
+      "ngram": "(1,1)"
+    }
+  ],
+  "unigram": {
+    "pemilihan_C": [
+      {
+        "kondisi": "K0",
+        "C terbaik": 1,
+        "macro-F1 CV (%)": 83.36,
+        "std antar-fold": 1.08,
+        "jumlah fitur": 8795,
+        "iterasi solver": 54,
+        "waktu (detik)": 17.01
+      },
+      {
+        "kondisi": "K1",
+        "C terbaik": 10,
+        "macro-F1 CV (%)": 82.09,
+        "std antar-fold": 0.54,
+        "jumlah fitur": 8678,
+        "iterasi solver": 87,
+        "waktu (detik)": 6.79
+      },
+      {
+        "kondisi": "K2",
+        "C terbaik": 1,
+        "macro-F1 CV (%)": 83.35,
+        "std antar-fold": 0.67,
+        "jumlah fitur": 8682,
+        "iterasi solver": 50,
+        "waktu (detik)": 5.81
+      },
+      {
+        "kondisi": "K3",
+        "C terbaik": 1,
+        "macro-F1 CV (%)": 83.55,
+        "std antar-fold": 1.06,
+        "jumlah fitur": 6631,
+        "iterasi solver": 56,
+        "waktu (detik)": 6.2
+      }
+    ],
+    "metrik": [
+      {
+        "model": "K0",
+        "accuracy": 83.22,
+        "macro_f1": 77.36,
+        "f1_positive": 88.41,
+        "f1_negative": 81.23,
+        "f1_neutral": 62.43
+      },
+      {
+        "model": "K1",
+        "accuracy": 81.96,
+        "macro_f1": 78.02,
+        "f1_positive": 86.55,
+        "f1_negative": 79.04,
+        "f1_neutral": 68.48
+      },
+      {
+        "model": "K2",
+        "accuracy": 83.56,
+        "macro_f1": 77.93,
+        "f1_positive": 88.76,
+        "f1_negative": 81.26,
+        "f1_neutral": 63.77
+      },
+      {
+        "model": "K3",
+        "accuracy": 83.68,
+        "macro_f1": 77.94,
+        "f1_positive": 88.94,
+        "f1_negative": 81.48,
+        "f1_neutral": 63.4
+      }
+    ],
+    "bootstrap": [
+      {
+        "data": "semua",
+        "perbandingan": "K1 − K0",
+        "hipotesis": "H1",
+        "macro-F1 A": 78.02,
+        "macro-F1 B": 77.36,
+        "selisih": 0.67,
+        "CI 2,5%": -1.18,
+        "CI 97,5%": 2.65,
+        "setengah lebar CI": 1.91,
+        "di dalam ±2": false,
+        "keputusan": "tidak dapat disimpulkan",
+        "b (A benar, B salah)": 58,
+        "c (A salah, B benar)": 80,
+        "chi2": 3.2,
+        "p_chi2": 0.07,
+        "p_eksak": 0.07
+      },
+      {
+        "data": "semua",
+        "perbandingan": "K2 − K0",
+        "hipotesis": "H2",
+        "macro-F1 A": 77.93,
+        "macro-F1 B": 77.36,
+        "selisih": 0.57,
+        "CI 2,5%": -0.79,
+        "CI 97,5%": 2.06,
+        "setengah lebar CI": 1.43,
+        "di dalam ±2": false,
+        "keputusan": "tidak dapat disimpulkan",
+        "b (A benar, B salah)": 44,
+        "c (A salah, B benar)": 38,
+        "chi2": 0.3,
+        "p_chi2": 0.58,
+        "p_eksak": 0.58
+      },
+      {
+        "data": "semua",
+        "perbandingan": "K2 − K1",
+        "hipotesis": "H2",
+        "macro-F1 A": 77.93,
+        "macro-F1 B": 78.02,
+        "selisih": -0.09,
+        "CI 2,5%": -1.65,
+        "CI 97,5%": 1.43,
+        "setengah lebar CI": 1.54,
+        "di dalam ±2": true,
+        "keputusan": "setara",
+        "b (A benar, B salah)": 72,
+        "c (A salah, B benar)": 44,
+        "chi2": 6.28,
+        "p_chi2": 0.01,
+        "p_eksak": 0.01
+      },
+      {
+        "data": "semua",
+        "perbandingan": "K3 − K0",
+        "hipotesis": "H4",
+        "macro-F1 A": 77.94,
+        "macro-F1 B": 77.36,
+        "selisih": 0.58,
+        "CI 2,5%": -0.62,
+        "CI 97,5%": 1.82,
+        "setengah lebar CI": 1.22,
+        "di dalam ±2": true,
+        "keputusan": "setara",
+        "b (A benar, B salah)": 33,
+        "c (A salah, B benar)": 25,
+        "chi2": 0.84,
+        "p_chi2": 0.36,
+        "p_eksak": 0.36
+      }
+    ]
+  },
+  "hipotesis_bigram": [
+    {
+      "hipotesis": "H1",
+      "pernyataan": "K1 < K0",
+      "bukti": "K1−K0: -3.70 [-5.32, -2.14] → berbeda",
+      "status": "didukung"
+    },
+    {
+      "hipotesis": "H2",
+      "pernyataan": "K2 setara K0 dan K2 > K1",
+      "bukti": "K2−K0: -0.02 [-1.35, +1.24] → setara; K2−K1: +3.67 [+2.29, +5.14] → berbeda",
+      "status": "didukung"
+    },
+    {
+      "hipotesis": "H3",
+      "pernyataan": "penurunan K1−K0 lebih besar pada kalimat bernegasi",
+      "bukti": "neg_sastrawi Δ +0.19 [-3.72, +4.46]; neg_lengkap Δ +0.77 [-2.41, +4.13]",
+      "status": "tidak dapat disimpulkan"
+    },
+    {
+      "hipotesis": "H4",
+      "pernyataan": "K3 setara K0",
+      "bukti": "K3−K0: +0.80 [-0.76, +2.38] → tidak dapat disimpulkan",
+      "status": "tidak dapat disimpulkan"
+    }
+  ],
+  "hipotesis_unigram": [
+    {
+      "hipotesis": "H1",
+      "pernyataan": "K1 < K0",
+      "bukti": "K1−K0: +0.67 [-1.18, +2.65] → tidak dapat disimpulkan",
+      "status": "tidak dapat disimpulkan"
+    },
+    {
+      "hipotesis": "H2",
+      "pernyataan": "K2 setara K0 dan K2 > K1",
+      "bukti": "K2−K0: +0.57 [-0.79, +2.06] → tidak dapat disimpulkan; K2−K1: -0.09 [-1.65, +1.43] → setara",
+      "status": "tidak didukung"
+    },
+    {
+      "hipotesis": "H3",
+      "pernyataan": "penurunan K1−K0 lebih besar pada kalimat bernegasi",
+      "bukti": "neg_sastrawi Δ +1.18 [-3.34, +5.74]; neg_lengkap Δ +0.42 [-3.71, +4.45]",
+      "status": "tidak dapat disimpulkan"
+    },
+    {
+      "hipotesis": "H4",
+      "pernyataan": "K3 setara K0",
+      "bukti": "K3−K0: +0.58 [-0.62, +1.82] → setara",
+      "status": "didukung"
+    }
+  ]
+}

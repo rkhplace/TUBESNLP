@@ -10,36 +10,32 @@ Tugas Besar Natural Language Processing (CAK4NBB3), tema B1, Kelompok 12, Univer
 | Muhammad Abdillah Hafizh | 103012300369 | Pemodelan |
 | Fakhrizqi Azka Pratama | 103012400265 | Evaluasi dan analisis |
 
-> **Mulai dari sini:** buka [`notebooks/01_data_preprocessing.ipynb`](notebooks/01_data_preprocessing.ipynb) untuk melihat seluruh tahap data dan preprocessing langkah demi langkah, lengkap dengan tabel dan grafik. Data siap pakai ada di [`data/processed/smsa_k0_k3.csv`](data/processed/smsa_k0_k3.csv) (penjelasan kolom di [bagian 5](#5-data-siap-pakai-smsa_k0_k3csv)).
+> **Mulai dari sini:** buka [`notebooks/tubes_nlp.ipynb`](notebooks/tubes_nlp.ipynb). **Seluruh pekerjaan kelompok ada di satu notebook ini**, langkah demi langkah, lengkap dengan tabel dan grafik: data dan preprocessing (bagian 1–14), pemodelan (bagian 15–21), lalu evaluasi (bagian 22–30). Data siap pakai ada di [`data/processed/smsa_k0_k3.csv`](data/processed/smsa_k0_k3.csv) (penjelasan kolom di [bagian 5](#5-data-siap-pakai-smsa_k0_k3csv)), hasil pemodelan dan evaluasi di [`results/`](results/), dan laporan akhir di [`docs/laporan/`](docs/laporan/Laporan_Akhir_TubesNLP_B1_Kelompok12_FINAL.pdf).
 
 ---
 
 ## Daftar isi
 
-1. [Status pengerjaan](#1-status-pengerjaan)
+1. [Pembagian tugas](#1-pembagian-tugas)
 2. [Ringkasan penelitian](#2-ringkasan-penelitian)
 3. [Isi repositori](#3-isi-repositori)
 4. [Cara menjalankan](#4-cara-menjalankan)
 5. [Data siap pakai: `smsa_k0_k3.csv`](#5-data-siap-pakai-smsa_k0_k3csv)
 6. [Aturan preprocessing K0–K3](#6-aturan-preprocessing-k0k3)
 7. [Temuan dari tahap data](#7-temuan-dari-tahap-data)
-8. [Langkah berikutnya per anggota](#8-langkah-berikutnya-per-anggota)
-9. [Alur kerja Git](#9-alur-kerja-git)
-10. [FAQ](#10-faq)
+8. [Hasil pemodelan dan evaluasi](#8-hasil-pemodelan-dan-evaluasi)
+9. [FAQ](#9-faq)
 
 ---
 
-## 1. Status pengerjaan
+## 1. Pembagian tugas
 
-| Tahap | Penanggung jawab | Status |
-|---|---|---|
-| Persiapan dan pemeriksaan data | Rakha | ✅ Selesai |
-| Preprocessing K0–K3 dan kamus stemming | Rakha | ✅ Selesai |
-| Penanda kalimat bernegasi | Rakha | ✅ Selesai |
-| Draf laporan akhir (BAB I–V, terisi sampai tahap data) | Rakha | ✅ Selesai |
-| Pipeline TF-IDF + LR dan pemilihan C | Abdillah | ⏳ Belum |
-| Evaluasi, paired bootstrap, McNemar, analisis kesalahan | Fakhrizqi | ⏳ Belum |
-| Pembahasan, kesimpulan, presentasi | Semua | ⏳ Belum |
+| Tugas | Penanggung jawab |
+|---|---|
+| Persiapan data, pemeriksaan data, preprocessing K0–K3, dan penanda negasi | Rakha |
+| Pipeline TF-IDF + LR dan pemilihan C | Abdillah |
+| Evaluasi, paired bootstrap, McNemar, dan analisis kesalahan | Fakhrizqi |
+| Pembahasan, kesimpulan, dan presentasi | Semua anggota |
 
 ---
 
@@ -70,7 +66,7 @@ Tugas Besar Natural Language Processing (CAK4NBB3), tema B1, Kelompok 12, Univer
 - **setara** jika seluruh interval di dalam ±2 poin;
 - selain itu **tidak dapat disimpulkan**.
 
-Detail lengkap ada di proposal (`docs/proposal/`) dan draf laporan (`docs/laporan/`).
+Detail lengkap ada di proposal (`docs/proposal/`) dan laporan akhir (`docs/laporan/`).
 
 ---
 
@@ -81,9 +77,10 @@ TUBESNLP/
 ├── README.md                     ← file ini
 ├── requirements.txt              ← versi pustaka (wajib dipakai semua anggota)
 ├── notebooks/
-│   └── 01_data_preprocessing.ipynb   ← ⭐ SELURUH tahap data & preprocessing (dengan output)
+│   ├── tubes_nlp.ipynb           ← ⭐ SATU notebook untuk SEMUA tahap: data, preprocessing, pemodelan, evaluasi (dengan output)
+│   └── 01_data_preprocessing.ipynb   ← versi terpisah khusus tahap data (isinya sudah ada di tubes_nlp.ipynb)
 ├── src/
-│   ├── make_final_report.py      ← membuat docs/laporan/Laporan_Akhir_*.docx dari data_stats.json
+│   ├── make_final_report.py      ← pembuat kerangka awal laporan (bukan laporan final)
 │   └── make_report.py            ← membuat docs/laporan/Laporan_DataPreprocessing_*.docx
 ├── data/
 │   ├── raw/                      ← SmSA asli dari IndoNLU (train/valid/test_preprocess.tsv)
@@ -92,11 +89,21 @@ TUBESNLP/
 │       └── stem_dict.json        ← kamus stemming (cache, jangan dihapus)
 ├── reports/
 │   └── data_stats.json           ← semua angka statistik data (dipakai laporan)
-├── results/                      ← tempat hasil pemodelan & evaluasi (lihat bagian 8)
+├── results/                      ← hasil pemodelan & evaluasi (lihat bagian 8)
+│   ├── cv_results.csv            ← macro-F1 tiap fold CV (4 kondisi × 7 C × 5 fold)
+│   ├── predictions.csv           ← ⭐ prediksi B0 dan K0–K3 untuk data evaluasi (input tahap evaluasi)
+│   ├── model_summary.json        ← C terbaik, macro-F1 CV, jumlah fitur, waktu (Subbab 4.8)
+│   ├── eval_metrics.csv          ← macro-F1, accuracy, F1 per kelas (gabungan, validasi, uji)
+│   ├── bootstrap_results.csv     ← selisih antar-kondisi, interval 95%, McNemar
+│   ├── h3_results.csv            ← uji H3 (difference-in-differences)
+│   ├── predictions_unigram.csv   ← prediksi model unigram (uji ketahanan)
+│   └── eval_summary.json         ← ringkasan seluruh hasil evaluasi
 └── docs/
     ├── proposal/                 ← proposal (docx + 2 versi PDF)
     └── laporan/
-        ├── Laporan_Akhir_TubesNLP_B1_Kelompok12.docx       ← draf laporan akhir
+        ├── Laporan_Akhir_TubesNLP_B1_Kelompok12_FINAL.pdf  ← ⭐ LAPORAN AKHIR (PDF)
+        ├── Laporan_Akhir_TubesNLP_B1_Kelompok12_FINAL.docx ← ⭐ LAPORAN AKHIR (Word)
+        ├── Laporan_Akhir_TubesNLP_B1_Kelompok12.docx       ← kerangka awal (arsip)
         └── Laporan_DataPreprocessing_Kelompok12.docx       ← laporan khusus bagian data
 ```
 
@@ -115,31 +122,32 @@ python -m venv .venv
 
 Di macOS atau Linux, ganti `.venv\Scripts\python` dengan `.venv/bin/python`.
 
-### Tahap data & preprocessing: `notebooks/01_data_preprocessing.ipynb`
+### Notebook: `notebooks/tubes_nlp.ipynb`
+
+Satu notebook berisi seluruh tahap, berurutan:
+
+| Bagian | Isi | Penanggung jawab |
+|---|---|---|
+| 1–14 | Data dan preprocessing K0–K3 | Rakha |
+| 15–21 | Pemodelan TF-IDF + LR, pemilihan C, prediksi | Abdillah |
+| 22–30 | Evaluasi dan uji hipotesis | Fakhrizqi |
 
 **Cukup dibaca:** notebook sudah berisi semua output (tabel, grafik, contoh), jadi bisa langsung dibuka di GitHub tanpa menjalankan apa pun.
 
-**Data hasilnya juga sudah ada di repo**, jadi notebook tidak wajib dijalankan. Kalau ingin menjalankan ulang, pilih salah satu cara:
+**Data dan hasil pemodelan juga sudah ada di repo**, jadi notebook tidak wajib dijalankan. Kalau ingin menjalankan ulang, pilih salah satu cara:
 
-- **Google Colab** (tanpa install apa pun): [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/rkhplace/TUBESNLP/blob/main/notebooks/01_data_preprocessing.ipynb). Klik **Runtime → Run all**. Sel pertama otomatis meng-clone repo dan meng-install Sastrawi.
+- **Google Colab** (tanpa install apa pun): [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/rkhplace/TUBESNLP/blob/main/notebooks/tubes_nlp.ipynb). Klik **Runtime → Run all**. Sel pertama otomatis meng-clone repo dan meng-install Sastrawi.
 - **VS Code / Jupyter lokal:** buka notebook, pilih kernel `.venv`, lalu **Run All**.
 - **Terminal:**
   ```powershell
-  .venv\Scripts\python -m nbconvert --execute --to notebook --inplace notebooks\01_data_preprocessing.ipynb
+  .venv\Scripts\python -m nbconvert --execute --to notebook --inplace notebooks\tubes_nlp.ipynb
   ```
 
 Catatan:
-- Kamus stemming sudah ada, jadi seluruh notebook selesai dalam kurang dari 1 menit. Tanpa `stem_dict.json`, stemming ulang butuh sekitar 22 menit.
+- Kamus stemming sudah ada, jadi tahap data selesai dalam kurang dari 1 menit. Tanpa `stem_dict.json`, stemming ulang butuh sekitar 22 menit. Tahap pemodelan (140 model CV + 4 model akhir) butuh sekitar 1 menit di CPU.
+- Bagian pemodelan (15 dst.) bisa dijalankan sendiri tanpa bagian 1–14, asalkan `smsa_k0_k3.csv` sudah ada.
 - Notebook mengecek checksum SHA-256 data mentah dan memberi peringatan kalau berkasnya berbeda.
-- Hasilnya deterministik: menjalankan ulang menghasilkan `smsa_k0_k3.csv` dan `data_stats.json` yang identik byte per byte.
-
-Membuat ulang laporan dari statistik terbaru:
-
-```powershell
-.venv\Scripts\python src\make_final_report.py
-```
-
-Setelah dibuka di Word, klik kanan daftar isi lalu pilih **Update Field**.
+- Hasilnya deterministik: menjalankan ulang menghasilkan `smsa_k0_k3.csv`, `data_stats.json`, `cv_results.csv`, dan `predictions.csv` yang identik. Hanya angka waktu di `model_summary.json` yang bisa sedikit berbeda.
 
 ---
 
@@ -217,66 +225,41 @@ Contoh (data evaluasi, label negatif):
 ## 7. Temuan dari tahap data
 
 1. **Semua angka data di proposal cocok** dengan hasil hitung ulang (ukuran split, 14 teks bocor, 1.746 data evaluasi, 706 kalimat bernegasi, B0 = accuracy 53,6% / macro-F1 23,3%).
-2. **K1 membuat 119 teks latih (267 baris) identik padahal labelnya berlawanan.** Contohnya "bagus" (positif) dan "tidak bagus" (negatif) sama-sama menjadi "bagus". Di K2 jumlahnya **0**, di K3 hanya 1. Ini bukti awal mekanisme H1/H2, tetapi belum menguji hipotesisnya.
-3. **Usulan untuk H3: pakai kolom `neg_sastrawi`.** Dari 706 kalimat evaluasi yang bernegasi menurut `neg_lengkap`, 109 hanya memuat negasi yang tidak dihapus Sastrawi ("bukan", "tak", "jangan"). Negasi kalimat-kalimat itu tetap utuh di K1, jadi kalau ikut dihitung, efek H3 jadi tercampur. Dengan `neg_sastrawi` ada 597 kalimat bernegasi dan 1.149 tanpa negasi. Laporkan juga hasil dengan `neg_lengkap` sebagai pembanding.
+2. **K1 membuat 119 teks latih (267 baris) identik padahal labelnya berlawanan.** Contohnya "bagus" (positif) dan "tidak bagus" (negatif) sama-sama menjadi "bagus". Di K2 jumlahnya **0**, di K3 hanya 1. Ini menunjukkan mekanisme di balik H1/H2; uji hipotesisnya ada di bagian 8.
+3. **H3 diuji dengan kolom `neg_sastrawi`.** Dari 706 kalimat evaluasi yang bernegasi menurut `neg_lengkap`, 109 hanya memuat negasi yang tidak dihapus Sastrawi ("bukan", "tak", "jangan"). Negasi kalimat-kalimat itu tetap utuh di K1, jadi kalau ikut dihitung, efek H3 jadi tercampur. Dengan `neg_sastrawi` ada 597 kalimat bernegasi dan 1.149 tanpa negasi. Hasil dengan `neg_lengkap` (definisi proposal) dilaporkan sebagai pembanding.
 4. **Bentuk negasi tidak baku bukan masalah.** "gak" dan "tdk" tidak muncul sama sekali, "ga" 1 kali, "enggak" 74 kali. Semuanya tidak ada di daftar stopword Sastrawi, jadi tidak pernah dihapus.
 5. **Koreksi redaksi proposal.** Yang benar "58 teks muncul lebih dari sekali (67 baris duplikat)", bukan "67 teks".
 
-Penjelasan lengkap ada di BAB IV draf laporan akhir.
+Penjelasan lengkap ada di BAB IV laporan akhir.
 
 ---
 
-## 8. Langkah berikutnya per anggota
+## 8. Hasil pemodelan dan evaluasi
 
-### Abdillah (pemodelan)
+**Pemodelan.** TF-IDF + Logistic Regression dilatih terpisah untuk K0–K3. C dipilih dari `{0.01, 0.1, 1, 10, 100, 1000, 10000}` dengan 5-fold stratified CV pada data latih saja (skor macro-F1), lalu model dilatih ulang di seluruh data latih.
 
-1. Buat notebook `notebooks/02_pemodelan.ipynb` (ikuti gaya notebook 01: penjelasan per langkah, tabel, dan grafik). Untuk setiap kondisi K0–K3:
-   - TF-IDF sesuai bagian 5;
-   - `LogisticRegression(solver="lbfgs", max_iter=1000, random_state=42)` (multinomial, tanpa `class_weight`);
-   - pilih `C ∈ {0.01, 0.1, 1, 10, 100, 1000, 10000}` dengan `StratifiedKFold(n_splits=5, shuffle=True, random_state=42)` **pada data latih saja**, skor `f1_macro`;
-   - latih ulang di seluruh data latih dengan C terbaik, lalu prediksi data evaluasi.
-2. Simpan hasil (format usulan, supaya Fakhrizqi bisa langsung memakai):
-   - `results/cv_results.csv`: kolom `kondisi, C, fold, f1_macro`;
-   - `results/predictions.csv`: kolom `id, label, pred_B0, pred_K0, pred_K1, pred_K2, pred_K3`, hanya untuk baris `eval == True`. Kolom `id` sama dengan id di `smsa_k0_k3.csv`.
-3. Isi **Subbab 4.8** di laporan akhir: C terbaik, macro-F1 CV, waktu.
+| | K0 | K1 | K2 | K3 |
+|---|---:|---:|---:|---:|
+| C terbaik | 1000 | 10 | 100 | 10000 |
+| macro-F1 CV (%) | 85,38 ± 0,86 | 83,31 ± 0,53 | 85,23 ± 0,37 | 85,65 ± 1,06 |
+| macro-F1 data evaluasi (%) | 81,37 | 77,68 | 81,35 | 82,18 |
 
-### Fakhrizqi (evaluasi)
+B0: macro-F1 23,27%.
 
-1. Buat notebook `notebooks/03_evaluasi.ipynb` yang membaca `results/predictions.csv` dan `data/processed/smsa_k0_k3.csv` (gabungkan lewat `id`).
-2. Hitung macro-F1, accuracy, dan F1 per kelas untuk B0 dan K0–K3. Hitung juga terpisah untuk `split == "valid"` dan `split == "test"`.
-3. Paired bootstrap 1.000×, seed 42, untuk selisih K1−K0, K2−K0, K2−K1, dan K3−K0, ditambah uji McNemar.
-4. H3: selisih (K1−K0) pada kalimat `neg_sastrawi == True` dikurangi selisih (K1−K0) pada kalimat `neg_sastrawi == False`, diuji dengan bootstrap. Ulangi dengan `neg_lengkap` sebagai pembanding.
-5. Ulangi perbandingan utama dengan unigram saja (ancaman validitas 9.1 di proposal).
-6. Isi **Subbab 4.9** dan **BAB V** di laporan akhir.
+**Uji hipotesis** (n = 1.746, paired bootstrap 1.000×, seed 42):
 
-### Semua
+| Hipotesis | Perbandingan | Selisih [CI 95%] | Keputusan | Status (Bigram) | Status (Unigram) |
+|---|---|---:|---|---|---|
+| H1 | K1 − K0 | −3,70 [−5,32; −2,14] | berbeda | **Didukung** | Tidak dapat disimpulkan |
+| H2 | K2 − K0 / K2 − K1 | −0,02 [−1,35; +1,24] / +3,67 [+2,29; +5,14] | setara / berbeda | **Didukung** | Tidak didukung |
+| H3 | DiD `neg_sastrawi` | Δ +0,19 [−3,72; +4,46] | tidak dapat disimpulkan | **Tidak dapat disimpulkan** | Tidak dapat disimpulkan |
+| H4 | K3 − K0 | +0,80 [−0,76; +2,38] | tidak dapat disimpulkan | **Tidak dapat disimpulkan** | Didukung (setara) |
 
-- Lengkapi bagian bertanda kuning di `docs/laporan/Laporan_Akhir_TubesNLP_B1_Kelompok12.docx`.
-- Review kode anggota lain lewat pull request (bagian 9).
+**Kesimpulan singkat.** Stopword removal bawaan Sastrawi menurunkan macro-F1 sebesar 3,70 poin, dan penurunan itu hilang ketika empat kata negasi disimpan. Hasil ini bergantung pada fitur bigram: dengan unigram saja, H1 dan H2 tidak lagi didukung. Pembahasan lengkap ada di BAB IV dan V laporan akhir.
 
 ---
 
-## 9. Alur kerja Git
-
-1. **Jangan commit langsung ke `main`.** Buat branch sendiri:
-   ```powershell
-   git checkout -b pemodelan        # atau: evaluasi
-   ```
-2. Commit kecil-kecil dengan pesan yang jelas, misalnya `Add TF-IDF + LR training script`.
-3. Push branch, lalu buka **Pull Request** ke `main` di GitHub. Minta satu anggota lain me-review.
-4. Sebelum mulai kerja, ambil perubahan terbaru:
-   ```powershell
-   git checkout main
-   git pull
-   ```
-
-**Catatan file Word.** Git tidak bisa menggabungkan dua versi `.docx`. Supaya tidak bentrok, edit laporan bergantian (kabari di grup sebelum mengedit), atau tulis bagian masing-masing di Google Docs lalu salin ke docx oleh satu orang.
-
-**Yang jangan di-commit:** `.venv/` dan `__pycache__/` (sudah diatur di `.gitignore`).
-
----
-
-## 10. FAQ
+## 9. FAQ
 
 **Kenapa data evaluasi gabungan validasi + uji, bukan uji saja?**
 Dengan 500 kalimat uji saja, setengah lebar interval bootstrap sekitar 2,4–3,1 poin, terlalu lebar untuk batas kesetaraan ±2 poin. Dengan 1.746 kalimat, angkanya turun menjadi 1,2–1,6 poin. C dipilih dengan CV di data latih, jadi data validasi memang tidak dipakai untuk tuning.
@@ -287,14 +270,11 @@ Tidak. C dipilih hanya dengan 5-fold CV di data latih, sesuai proposal.
 **Kenapa ada 14 teks validasi yang dibuang?**
 Teks itu persis sama dengan teks di data latih (kebocoran). Kolom `eval` sudah mengecualikannya.
 
-**Saya mengubah aturan preprocessing di notebook 01. Apa yang harus dilakukan?**
-Jalankan ulang notebook 01 (Run All) dan `src/make_final_report.py`, lalu commit notebook, CSV, `data_stats.json`, dan laporan yang berubah. Kabari kelompok, karena hasil pemodelan harus diulang.
+**Saya mengubah aturan preprocessing (bagian 1–14). Apa yang harus dilakukan?**
+Jalankan ulang `tubes_nlp.ipynb` dari awal (Run All), sehingga pemodelan (bagian 15–21) ikut diulang. Angka di `results/` dan laporan akhir perlu disesuaikan, karena pemodelan dan evaluasi ikut berubah.
 
 **Notebook di GitHub tidak tampil atau terpotong.**
-GitHub kadang gagal merender notebook besar. Buka lewat tombol "Open in Colab" di bagian 4, atau lewat [nbviewer](https://nbviewer.org/github/rkhplace/TUBESNLP/blob/main/notebooks/01_data_preprocessing.ipynb).
-
-**Sebelum commit notebook, apa yang perlu diperhatikan?**
-Jalankan **Run All** dari awal supaya urutan output rapi. Jangan commit notebook yang setengah jalan atau berisi error.
+GitHub kadang gagal merender notebook besar. Buka lewat tombol "Open in Colab" di bagian 4, atau lewat [nbviewer](https://nbviewer.org/github/rkhplace/TUBESNLP/blob/main/notebooks/tubes_nlp.ipynb).
 
 **Muncul `PERINGATAN: checksum ... berbeda`.**
 Berkas di `data/raw/` bukan versi yang dipakai kelompok. Ambil ulang dari repo ini (`git checkout -- data/raw`).

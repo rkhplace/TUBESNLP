@@ -1,0 +1,7 @@
+penanda,perbandingan,n bernegasi,n tanpa negasi,selisih bernegasi,selisih tanpa negasi,Δ (DiD),"CI 2,5%","CI 97,5%",keputusan,ngram,"CI bernegasi 2,5%","CI bernegasi 97,5%","CI tanpa negasi 2,5%","CI tanpa negasi 97,5%"
+neg_sastrawi,K1 − K0,597,1149,-3.3524,-3.5402,0.1877,-3.7183,4.4649,tidak dapat disimpulkan,"(1,2)",-6.8060,0.3680,-5.2968,-1.8334
+neg_sastrawi,K2 − K0,597,1149,-1.1062,0.4050,-1.5112,-4.6758,1.3661,tidak dapat disimpulkan,"(1,2)",-3.5628,1.3151,-1.2158,1.9809
+neg_lengkap,K1 − K0,706,1040,-2.9731,-3.7453,0.7722,-2.4137,4.1304,tidak dapat disimpulkan,"(1,2)",-5.6740,-0.3786,-5.9094,-1.7679
+neg_lengkap,K2 − K0,706,1040,-1.2361,0.8031,-2.0392,-4.5066,0.6300,tidak dapat disimpulkan,"(1,2)",-3.2827,0.8056,-0.9481,2.5007
+neg_sastrawi,K1 − K0,597,1149,1.4735,0.2913,1.1822,-3.3359,5.7396,tidak dapat disimpulkan,"(1,1)",-2.5435,5.7241,-1.6899,2.3333
+neg_lengkap,K1 − K0,706,1040,0.7672,0.3502,0.4170,-3.7134,4.4516,tidak dapat disimpulkan,"(1,1)",-2.4860,4.1807,-1.8011,2.8780

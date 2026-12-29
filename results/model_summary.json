@@ -1,0 +1,75 @@
+{
+  "setting": {
+    "tfidf": "ngram_range=(1,2), min_df=2, sublinear_tf=True, lowercase=False, tokenizer=str.split",
+    "model": "LogisticRegression(solver='lbfgs', max_iter=1000, random_state=42), multinomial",
+    "C_grid": [
+      0.01,
+      0.1,
+      1,
+      10,
+      100,
+      1000,
+      10000
+    ],
+    "cv": "StratifiedKFold(n_splits=5, shuffle=True, random_state=42), data latih, scoring f1_macro",
+    "scikit_learn": "1.10.0"
+  },
+  "kondisi": {
+    "K0": {
+      "C_terbaik": 1000.0,
+      "f1_macro_cv_mean": 85.38,
+      "f1_macro_cv_std": 0.86,
+      "jumlah_fitur": 41957,
+      "iterasi_solver": 58,
+      "waktu_cv_detik": 15.1,
+      "waktu_latih_akhir_detik": 1.31,
+      "cek_cepat_eval": {
+        "accuracy": 86.03,
+        "macro_f1": 81.37
+      }
+    },
+    "K1": {
+      "C_terbaik": 10.0,
+      "f1_macro_cv_mean": 83.31,
+      "f1_macro_cv_std": 0.53,
+      "jumlah_fitur": 34045,
+      "iterasi_solver": 77,
+      "waktu_cv_detik": 8.8,
+      "waktu_latih_akhir_detik": 1.26,
+      "cek_cepat_eval": {
+        "accuracy": 82.99,
+        "macro_f1": 77.68
+      }
+    },
+    "K2": {
+      "C_terbaik": 100.0,
+      "f1_macro_cv_mean": 85.23,
+      "f1_macro_cv_std": 0.37,
+      "jumlah_fitur": 34472,
+      "iterasi_solver": 54,
+      "waktu_cv_detik": 8.1,
+      "waktu_latih_akhir_detik": 1.01,
+      "cek_cepat_eval": {
+        "accuracy": 86.2,
+        "macro_f1": 81.35
+      }
+    },
+    "K3": {
+      "C_terbaik": 10000.0,
+      "f1_macro_cv_mean": 85.65,
+      "f1_macro_cv_std": 1.06,
+      "jumlah_fitur": 39836,
+      "iterasi_solver": 58,
+      "waktu_cv_detik": 9.3,
+      "waktu_latih_akhir_detik": 1.25,
+      "cek_cepat_eval": {
+        "accuracy": 86.48,
+        "macro_f1": 82.18
+      }
+    }
+  },
+  "B0_eval": {
+    "accuracy": 53.61,
+    "macro_f1": 23.27
+  }
+}
