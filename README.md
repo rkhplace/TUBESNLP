@@ -77,10 +77,8 @@ TUBESNLP/
 ├── README.md                     ← file ini
 ├── requirements.txt              ← versi pustaka (wajib dipakai semua anggota)
 ├── notebooks/
-│   ├── tubes_nlp.ipynb           ← ⭐ SATU notebook untuk SEMUA tahap: data, preprocessing, pemodelan, evaluasi (dengan output)
-│   └── 01_data_preprocessing.ipynb   ← versi terpisah khusus tahap data (isinya sudah ada di tubes_nlp.ipynb)
+│   └── tubes_nlp.ipynb           ← ⭐ SATU notebook untuk SEMUA tahap: data, preprocessing, pemodelan, evaluasi (dengan output)
 ├── src/
-│   ├── make_final_report.py      ← pembuat kerangka awal laporan (bukan laporan final)
 │   └── make_report.py            ← membuat docs/laporan/Laporan_DataPreprocessing_*.docx
 ├── data/
 │   ├── raw/                      ← SmSA asli dari IndoNLU (train/valid/test_preprocess.tsv)
@@ -103,7 +101,6 @@ TUBESNLP/
     └── laporan/
         ├── Laporan_Akhir_TubesNLP_B1_Kelompok12_FINAL.pdf  ← ⭐ LAPORAN AKHIR (PDF)
         ├── Laporan_Akhir_TubesNLP_B1_Kelompok12_FINAL.docx ← ⭐ LAPORAN AKHIR (Word)
-        ├── Laporan_Akhir_TubesNLP_B1_Kelompok12.docx       ← kerangka awal (arsip)
         └── Laporan_DataPreprocessing_Kelompok12.docx       ← laporan khusus bagian data
 ```
 

@@ -159,7 +159,7 @@ doc.add_heading("1. Ringkasan", level=1)
 para(
     "Bagian ini menyiapkan data untuk empat kondisi eksperimen (K0–K3), membuat kamus stemming Sastrawi, "
     "dan menandai kalimat bernegasi, sesuai pembagian kerja di proposal (Tabel 12, minggu ke-2). "
-    "Semua keluaran dihasilkan oleh satu notebook, notebooks/01_data_preprocessing.ipynb, sehingga anggota lain bisa "
+    "Semua keluaran dihasilkan oleh satu notebook, notebooks/tubes_nlp.ipynb, sehingga anggota lain bisa "
     "mengulangnya dan mendapatkan berkas yang sama."
 )
 bullet(f"data/processed/smsa_k0_k3.csv: {ribu(12760)} kalimat dengan kolom teks K0–K3, label, split, "
@@ -376,7 +376,7 @@ para("Untuk Fakhrizqi Azka Pratama (evaluasi), kolom split dipakai untuk melapor
      "terpisah, sedangkan neg_lengkap dan neg_sastrawi dipakai untuk membagi kalimat pada uji H3.",
      align=WD_ALIGN_PARAGRAPH.LEFT)
 para("Cara menjalankan ulang dari awal:", align=WD_ALIGN_PARAGRAPH.LEFT)
-code("python -m venv .venv\n.venv\\Scripts\\python -m pip install -r requirements.txt\n.venv\\Scripts\\python -m nbconvert --execute --to notebook --inplace notebooks\\01_data_preprocessing.ipynb")
+code("python -m venv .venv\n.venv\\Scripts\\python -m pip install -r requirements.txt\n.venv\\Scripts\\python -m nbconvert --execute --to notebook --inplace notebooks\\tubes_nlp.ipynb")
 
 doc.save(OUT)
 print(f"Tersimpan: {OUT}")
